@@ -1,0 +1,56 @@
+{
+  "name": "sendkardo-qr",
+  "version": "0.1.1",
+  "description": "Generate Raast payment payloads and QR codes from Pakistani IBANs.",
+  "keywords": [
+    "raast",
+    "pakistan",
+    "payments",
+    "qr-code",
+    "iban"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/core.cjs",
+  "module": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.js",
+      "require": "./src/core.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/umr13/sendkardo.git"
+  },
+  "homepage": "https://github.com/umr13/sendkardo#readme",
+  "bugs": {
+    "url": "https://github.com/umr13/sendkardo/issues"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:types": "tsc --noEmit",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "check": "npm test && npm run test:types && npm pack --dry-run",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
