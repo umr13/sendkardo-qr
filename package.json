@@ -1,6 +1,6 @@
 {
   "name": "sendkardo-qr",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Generate Raast payment payloads and QR codes from Pakistani IBANs.",
   "keywords": [
     "raast",
@@ -34,11 +34,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/umr13/sendkardo.git"
+    "url": "git+https://github.com/umr13/sendkardo-qr.git"
   },
-  "homepage": "https://github.com/umr13/sendkardo#readme",
+  "homepage": "https://sendkardo.com",
   "bugs": {
-    "url": "https://github.com/umr13/sendkardo/issues"
+    "url": "https://github.com/umr13/sendkardo-qr/issues"
   },
   "scripts": {
     "test": "node --test",
