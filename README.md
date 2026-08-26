@@ -126,6 +126,8 @@ For calculated currency values, prefer a decimal string such as `"0.30"`. JavaSc
 
 When an amount has no explicit expiry, SendKardo uses the next local calendar day. Date-only expiries are encoded as 23:59. Amount-free payloads remain static and receive no automatic expiry.
 
+The expiry is only a field in the payload. Enforcing it is up to the app that scans the code, and some banking apps ignore it and will still scan the QR after the date has passed. Do not rely on the expiry as a security control; treat any QR code you distribute as valid indefinitely.
+
 Invalid input throws `SendKardoError` with a machine-readable `code`.
 
 ### `createRaastQrDataUrl(options, qrOptions?)`
