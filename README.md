@@ -65,6 +65,23 @@ const qrDataUrl = await createRaastQrDataUrl(
 
 QR codes default to 900 × 900 pixels, a four-module quiet zone, and high error correction.
 
+## Localization
+
+By default SendKardo messages and thrown error messages are in English. To use Urdu messages call `setLocale('ur')` before invoking the library APIs. Example:
+
+```js
+import { setLocale, createRaastQrDataUrl } from "sendkardo-qr";
+
+setLocale('ur');
+
+try {
+  const url = await createRaastQrDataUrl({ iban: 'INVALID' });
+} catch (err) {
+  // err is SendKardoError and err.message will be localized
+  console.error(err.message);
+}
+```
+
 ## Usage
 
 ### Generate only the payload
@@ -87,7 +104,8 @@ const payload = createRaastPayload({
 const {
   createRaastPayload,
   createRaastQrDataUrl,
-  createRaastQrSvg
+  createRaastQrSvg,
+  setLocale
 } = require("sendkardo-qr");
 ```
 
@@ -103,7 +121,7 @@ Creates a payload string from:
 
 #### Amount rules
 
-Amounts must be positive, contain only digits with an optional decimal point, and use no more than two decimal places. Commas are accepted and removed during normalization. The normalized value may contain at most 10 characters.
+Amounts must be positive, contain only digits with an optional decimal point, and use no more than two decimal places. Commas are accepted and removed during normalization. The normalized value m[...]
 
 | Amount | Valid? | Result or reason |
 | --- | --- | --- |
@@ -120,13 +138,13 @@ Amounts must be positive, contain only digits with an optional decimal point, an
 | `-4.22` | No | Negative amounts are not accepted |
 | `"Rs 500"` | No | Currency text and symbols are not accepted |
 
-With two decimal places, the largest accepted amount is `9999999.99`. Whole-number and one-decimal values can use more digits as long as the normalized string remains within the 10-character limit.
+With two decimal places, the largest accepted amount is `9999999.99`. Whole-number and one-decimal values can use more digits as long as the normalized string remains within the 10-character limi[...] 
 
-For calculated currency values, prefer a decimal string such as `"0.30"`. JavaScript expressions like `0.1 + 0.2` can produce `0.30000000000000004`, which is correctly rejected for having more than two decimal places.
+For calculated currency values, prefer a decimal string such as `"0.30"`. JavaScript expressions like `0.1 + 0.2` can produce `0.30000000000000004`, which is correctly rejected for having more th[...] 
 
 When an amount has no explicit expiry, SendKardo uses the next local calendar day. Date-only expiries are encoded as 23:59. Amount-free payloads remain static and receive no automatic expiry.
 
-The expiry is only a field in the payload. Enforcing it is up to the app that scans the code, and some banking apps ignore it and will still scan the QR after the date has passed. Do not rely on the expiry as a security control; treat any QR code you distribute as valid indefinitely.
+The expiry is only a field in the payload. Enforcing it is up to the app that scans the code, and some banking apps ignore it and will still scan the QR after the date has passed. Do not rely on [...]
 
 Invalid input throws `SendKardoError` with a machine-readable `code`.
 

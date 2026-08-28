@@ -88,3 +88,9 @@ export declare function normalizeAmount(value: unknown): string | null;
 
 /** Calculate the CRC-16 checksum used by the payment payload. */
 export declare function crc16(value: string): string;
+
+/** Set the current locale for error messages. Use 'en' (default) or 'ur'. */
+export declare function setLocale(lang?: string): void;
+
+/** Get the current locale. */
+export declare function getLocale(): string;

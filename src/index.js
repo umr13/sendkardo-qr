@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+import { getMessage, setLocale, getLocale } from "./i18n.js";
 
 const ERROR_CODES = Object.freeze({
   INVALID_OPTIONS: "INVALID_OPTIONS",
@@ -17,7 +18,7 @@ const DEFAULT_QR_OPTIONS = Object.freeze({
 
 class SendKardoError extends TypeError {
   constructor(code, message) {
-    super(message);
+    super(message || getMessage(code));
     this.name = "SendKardoError";
     this.code = code;
   }
@@ -65,10 +66,7 @@ function normalizeAmount(value) {
 
 function crc16(value) {
   if (typeof value !== "string") {
-    throw new SendKardoError(
-      ERROR_CODES.INVALID_CRC_INPUT,
-      "CRC input must be a string."
-    );
+    throw new SendKardoError(ERROR_CODES.INVALID_CRC_INPUT);
   }
 
   let crc = 0xFFFF;
@@ -114,10 +112,7 @@ function normalizeExpiry(value) {
 
 function getDefaultExpiry(now = new Date()) {
   if (!(now instanceof Date) || !Number.isFinite(now.getTime())) {
-    throw new SendKardoError(
-      ERROR_CODES.INVALID_EXPIRY,
-      "Default expiry requires a valid Date."
-    );
+    throw new SendKardoError(ERROR_CODES.INVALID_EXPIRY);
   }
 
   const expiry = new Date(now.getTime());
@@ -131,36 +126,24 @@ function getDefaultExpiry(now = new Date()) {
 
 function createRaastPayload(options) {
   if (!options || typeof options !== "object" || Array.isArray(options)) {
-    throw new SendKardoError(
-      ERROR_CODES.INVALID_OPTIONS,
-      "createRaastPayload expects an options object."
-    );
+    throw new SendKardoError(ERROR_CODES.INVALID_OPTIONS);
   }
 
   const iban = normalizePakistaniIban(options.iban);
   if (!isValidPakistaniIban(iban)) {
-    throw new SendKardoError(
-      ERROR_CODES.INVALID_IBAN,
-      "Enter a valid 24-character Pakistani IBAN."
-    );
+    throw new SendKardoError(ERROR_CODES.INVALID_IBAN);
   }
 
   const amount = normalizeAmount(options.amount);
   if (amount === null) {
-    throw new SendKardoError(
-      ERROR_CODES.INVALID_AMOUNT,
-      "Amount must be positive, use no more than two decimal places, and fit within 10 characters."
-    );
+    throw new SendKardoError(ERROR_CODES.INVALID_AMOUNT);
   }
 
   const expiry = normalizeExpiry(
     options.expiry || (amount ? getDefaultExpiry() : "")
   );
   if (expiry === null) {
-    throw new SendKardoError(
-      ERROR_CODES.INVALID_EXPIRY,
-      "Expiry must be a valid date in YYYY-MM-DD or YYYY-MM-DDTHH:mm format."
-    );
+    throw new SendKardoError(ERROR_CODES.INVALID_EXPIRY);
   }
 
   const dynamic = Boolean(amount || expiry);
@@ -186,10 +169,7 @@ function createRaastPayload(options) {
 function normalizeQrOptions(options) {
   if (options === undefined) return { ...DEFAULT_QR_OPTIONS };
   if (!options || typeof options !== "object" || Array.isArray(options)) {
-    throw new SendKardoError(
-      ERROR_CODES.INVALID_QR_OPTIONS,
-      "QR options must be an object when provided."
-    );
+    throw new SendKardoError(ERROR_CODES.INVALID_QR_OPTIONS);
   }
 
   const normalized = { ...DEFAULT_QR_OPTIONS, ...options };
@@ -223,5 +203,7 @@ export {
   getDefaultExpiry,
   isValidPakistaniIban,
   normalizeAmount,
-  normalizePakistaniIban
+  normalizePakistaniIban,
+  setLocale,
+  getLocale
 };
